@@ -17,4 +17,4 @@ body:
     id: env
     attributes:
       label: Environment
-      placeholder: "OS, Python version, uv version, CAD tool (SolidCraft / build123d), printer"
+      placeholder: "OS, Python version, uv version, SolidCraft version, printer (e.g. Bambu Lab P2S)"

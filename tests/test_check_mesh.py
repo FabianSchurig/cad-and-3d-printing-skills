@@ -1,8 +1,9 @@
 import math
 
+import trimesh
 from conftest import load_script
 
-cm = load_script("print-export-validation/scripts/check_mesh.py")
+cm = load_script("bambu-studio-publish/scripts/check_mesh.py")
 
 
 def failed(report):
@@ -24,7 +25,7 @@ def test_each_planted_defect_is_reported(parts):
 
 
 def test_overhang_counts_flat_ceiling_not_bed(parts):
-    # the M3 bore has no downward faces; a box floating above the bed has a 100 mm2 underside
+    # the M3 bore has no downward faces; a box floating above the bed has its lowest face excluded
     assert cm.overhang_area_mm2(cm.trimesh.load(parts["plate"]), 50) == 0
     assert math.isclose(cm.overhang_area_mm2(cm.trimesh.load(parts["floating"]), 50), 0, abs_tol=1e-6)
 
@@ -42,10 +43,8 @@ def test_cli_exit_codes_and_outputs(parts, tmp_path, capsys):
 
 
 def test_brep_volume_tolerance_on_small_part(tmp_path):
-    from build123d import Box, Pos, export_stl
-
     stl = tmp_path / "small.stl"
-    export_stl(Pos(0, 0, 4) * Box(12.5, 5, 8), str(stl))  # exactly 500 mm3
+    trimesh.creation.box(bounds=[[-6.25, -2.5, 0.0], [6.25, 2.5, 8.0]]).export(stl)  # 500 mm3
     report = cm.check(stl, brep_volume_cm3=0.5)
     assert report.ok, cm.render(report)
     assert not cm.check(stl, brep_volume_cm3=0.5002).ok  # 0.04 % off

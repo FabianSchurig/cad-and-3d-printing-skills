@@ -12,7 +12,6 @@ dependencies = []
 [dependency-groups]
 # Union of all skill-script dependencies (tools/validate_repo.py keeps this in sync).
 cad = [
-    "build123d>=0.9",
     "ezdxf>=1.1",
     "manifold3d>=3.0",
     "networkx>=3.0",
@@ -20,10 +19,8 @@ cad = [
     "opencv-python-headless>=4.8",
     "pillow>=10.0",
     "potracer>=0.0.4",
-    "rtree>=1.0",
     "scipy>=1.11",
     "trimesh>=4.0",
-    "vtk>=9.3",
 ]
 dev = [
     { include-group = "cad" },

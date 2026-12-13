@@ -1,12 +1,10 @@
 import zipfile
 
-import numpy as np
 import pytest
 import trimesh
 from conftest import load_script
 
-pb = load_script("print-export-validation/scripts/place_on_bed.py")
-up = load_script("print-export-validation/scripts/update_3mf_project.py")
+up = load_script("bambu-studio-publish/scripts/update_3mf_project.py")
 
 ROOT = """<?xml version="1.0" encoding="UTF-8"?>
 <model unit="millimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" \
@@ -54,22 +52,6 @@ def project(tmp_path):
         z.writestr("Metadata/project_settings.config", PRESETS)
         z.writestr("Metadata/plate_1.gcode", "; stale toolpath")
     return path
-
-
-def test_place_on_bed_flips_and_centres(tmp_path):
-    lid = trimesh.creation.box(bounds=[[10, 10, 50], [30, 20, 52]])  # plate on top
-    lid = trimesh.util.concatenate(
-        [lid, trimesh.creation.box(bounds=[[15, 12, 45], [25, 18, 50]])]
-    )  # boss below
-    src, dst = tmp_path / "lid.stl", tmp_path / "lid_print.stl"
-    lid.export(src)
-    assert pb.main([str(src), str(dst), "--rotate", "x:180"]) == 0
-    placed = trimesh.load(dst)
-    assert placed.bounds[0][2] == pytest.approx(0, abs=1e-6)
-    assert placed.bounds.mean(axis=0)[:2] == pytest.approx([0, 0], abs=1e-6)
-    bed = placed.vertices[:, 2] < 1e-6
-    assert np.ptp(placed.vertices[bed][:, 0]) == pytest.approx(20)  # the plate, not the boss, is on the bed
-    assert pb.main([str(src), str(dst), "--rotate", "q:90"]) == 2
 
 
 def test_replace_keeps_presets_places_on_bed_and_drops_gcode(project, tmp_path, capsys):

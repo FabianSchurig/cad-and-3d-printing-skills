@@ -81,8 +81,7 @@ Scripts live in `.github/skills/<skill>/scripts/` and follow one contract:
 
   Document them in the module docstring.
 - Output is one summary line per result, plus `--json` where a machine reads it.
-- Every check gets a test showing it **fails on a planted defect** and passes on a good part. Build test parts with build123d; never commit binary fixtures.
-- Heavy optional dependencies (build123d for STEP input) are imported lazily, with an error message that says which `uv run --with ...` command to use instead.
+- Every check gets a test showing it **fails on a planted defect** and passes on a good part. Generate synthetic test meshes in code (`trimesh` + `manifold3d`); never commit binary fixtures.
 
 ## Repository invariants
 

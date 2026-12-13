@@ -7,9 +7,9 @@
 			"name": "cad-and-3d-printing-skills",
 			"source": ".github",
 			"version": "0.2.0",
-			"description": "Spec-first CAD workflow, SolidCraft and build123d modelling, geometry verification and print-export validation for FDM 3D printing.",
+			"description": "Support-free SolidCraft CAD workflow, Bambu Studio / MakerWorld publishing, scan-to-sketch, surface relief and print diagnosis.",
 			"license": "MIT",
-			"keywords": ["cad", "3d-printing", "fdm", "solidcraft", "build123d"]
+			"keywords": ["cad", "3d-printing", "fdm", "solidcraft", "bambu-studio", "makerworld"]
 		}
 	]
 }

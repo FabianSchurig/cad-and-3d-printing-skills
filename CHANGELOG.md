@@ -10,18 +10,28 @@ breaking script CLI change is a major bump; new skills or script options are min
 ### Added
 
 - `solidcraft-3d-print`: stage-gated support-free parametric CAD workflow for SolidCraft via MCP,
-  including synchronous [`sc_mcp.py`](.github/skills/solidcraft-3d-print/scripts/sc_mcp.py) runner,
-  verified command & plane-sign reference, DfAM pattern library (41–43° ramps, break-away bridge
-  fins, cantilever snap-fits, surface-matched blanking plugs), and conditional GPU studio render
-  reference.
+  including multi-view concept generation (`references/concept-views.md`), Bambu Lab P2S &
+  official filament palette (`references/bambu-p2s-filaments.md`), unified DfAM patterns
+  (`references/dfam-patterns.md`), synchronous [`sc_mcp.py`](.github/skills/solidcraft-3d-print/scripts/sc_mcp.py)
+  runner, verified command & plane-sign reference, and conditional GPU studio render guide.
+- `bambu-studio-publish`: refocused Bambu Studio `.3mf` mesh-swap, independent mesh gate, CLI
+  slicing, and MakerWorld release packaging skill (replaces `print-export-validation`).
 
 ### Changed
 
-- Replaced Autodesk Fusion back-end configuration (`autodesk-fusion`) and skills
-  (`fusion-parametric-modeling`, `fusion-api-scripting`) with SolidCraft (`solidcraft-mcp`,
-  `solidcraft-3d-print`) across MCP configs, plugin metadata, docs, and sibling skills.
-- `validate_repo.py`: also validates `command`/`args` parity for stdio MCP servers and blocks
-  tracking `.sc` CAD files.
+- Streamlined the skill suite from 11 to 5 focused skills (2 always-loaded model-invoked core
+  skills + 3 zero-context-load user-invoked specialists: `print-failure-diagnosis`,
+  `scan-to-sketch`, `mesh-surface-detail`), cutting always-loaded context load by ~85%.
+- Replaced Autodesk Fusion back-end (`autodesk-fusion`) and skills with SolidCraft
+  (`solidcraft-mcp`, `solidcraft-3d-print`).
+- `validate_repo.py`: validates `command`/`args` parity for stdio MCP servers and blocks tracking
+  `.sc` CAD files.
+
+### Removed
+
+- Removed redundant/Fusion-era skills (`fusion-parametric-modeling`, `fusion-api-scripting`,
+  `cad-workflow`, `cad-spec`, `cad-review`, `geometry-verification`, `fdm-design-rules`,
+  `build123d-modeling`), `place_on_bed.py`, and heavy `build123d` / `vtk` / `rtree` dependencies.
 
 ## [0.2.0]
 

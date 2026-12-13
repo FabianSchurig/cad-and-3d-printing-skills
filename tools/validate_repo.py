@@ -191,8 +191,7 @@ def check_scripts(root: Path) -> list[str]:
             errors.append(f"{where}: CLI contract needs main(argv) -> int and sys.exit(main())")
         if "Exit codes:" not in source:
             errors.append(f"{where}: module docstring must document 'Exit codes:'")
-    lazy_only = {"build123d"}  # optional, loaded lazily for STEP input; still tested via the cad group
-    for dep in sorted(cad_group - declared_anywhere - lazy_only):
+    for dep in sorted(cad_group - declared_anywhere):
         errors.append(f"pyproject cad group lists {dep!r} but no skill script declares it")
     return errors
 

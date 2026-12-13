@@ -1,34 +1,35 @@
 ---
 name: print-failure-diagnosis
-description: Diagnose a failed, warped, stringy or badly fitting 3D print with a tight test loop, falsifiable hypotheses and one change at a time, then encode the fix as a spec rule or check. Use when a print fails, does not fit its mating part, breaks, warps, or shows quality defects.
+description: Diagnose a failed, warped, or badly fitting 3D print with a tight test-coupon loop and one variable per test.
+disable-model-invocation: true
 ---
 
-# Print failure diagnosis
+# Print Failure Diagnosis
 
-## 1. Build the loop first (this is the skill)
+## 1. Build the Test Loop First
 
-Find the fastest repeatable signal that shows the defect: a caliper reading of the real part, a cut-down test coupon (just the failing feature, a few minutes to print), a tolerance ladder, or a `check_part.py` probe reproducing the misfit in the model. Without a loop you are guessing.
+Pick the fastest repeatable signal showing the defect: a caliper reading of the printed part, a cropped **test coupon** (only the failing snap-fit, dovetail, or bore — prints in a few minutes), or a tolerance ladder (`0.15 / 0.20 / 0.25 / 0.30 mm`).
 
-## 2. Reproduce and minimise
+## 2. Reproduce and Record Process State
 
-Confirm the defect on the coupon. Record printer, nozzle, material (brand, colour, dryness), slicer version, profile and orientation.
+Confirm the defect on the coupon and record: printer, nozzle, filament (brand, line, color, dryness), slicer version, layer height, wall loops, and print orientation.
 
-## 3. Hypotheses
+## 3. Rank 3–5 Falsifiable Hypotheses
 
-Write 3-5 ranked, falsifiable hypotheses, each with the test that would refute it. Example: "Hole 0.3 mm undersize from first-layer squish → a coupon with a 0.3 mm base chamfer fits".
+Write each hypothesis with the test that refutes it (e.g., *"Hole 0.25 mm undersize from first-layer squish → adding a 0.3 mm base chamfer makes the pin drop in"*):
 
-| Symptom | Usual suspects |
+| Symptom | Usual Suspects |
 |---|---|
-| Fit too tight / loose | Clearance per side, XY hole compensation, elephant's foot, measuring the wrong datum |
-| Warping, corner lift | Bed adhesion, sharp base corners, enclosure/draft, material |
-| Drooping overhangs, bad bridges | Angle > ~50°, bridge > ~10 mm, cooling, orientation |
-| Layer splits, weak part | Load across layers (orientation), temperature, too few walls |
-| Blurry fine detail | Feature narrower than two extrusion widths, layer height |
+| Fit too tight / loose | Clearance per side, XY hole compensation, elephant's foot, wrong measured datum |
+| Warping, corner lift | Bed adhesion, sharp base corners (`R < 4 mm`), drafts, PETG/PLA bed temp |
+| Drooping overhangs, bad bridges | Angle `> 45°`, bridge `> 25 mm`, part cooling, print orientation |
+| Layer splits, snapped clip | Bending load across Z layer lines instead of along XY, too few walls, short thick snap arm |
+| Blurry fine detail | Feature narrower than `0.9 mm` (2 extrusion widths), layer height |
 
-## 4. Change one variable per test
+## 4. Change One Variable per Print
 
-Measure before and after with the same instrument. Stop when one hypothesis survives and its fix reproduces.
+Measure before and after with the same calipers. Stop when one hypothesis survives and reproduces cleanly on the coupon.
 
-## 5. Encode the lesson
+## 5. Encode the Fix Permanently
 
-Fix it where it lives (spec value, model parameter, slicer setting, material handling), add a regression check to `checks.json` or a rule to `spec.md`, and log hypothesis, evidence and result in `progress.md`.
+Update the driving SolidCraft parameter (never scale a mesh), verify `inspect.interference = 0` and `inspect.overhang.report = 0`, re-export the lay-flat `.3mf`, and record the calibrated clearance in the design notes.
