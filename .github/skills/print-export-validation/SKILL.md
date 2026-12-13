@@ -7,7 +7,7 @@ description: Export CAD bodies to print-ready meshes and gate them (watertight, 
 
 ## Export
 
-- Export each body separately, named after the body, into the design's `out/raw/`. Use fine refinement (surface deviation ≈ 0.01–0.02 mm; in Fusion use custom refinement with surfaceDeviation 0.001 cm, because "High" is often too coarse for curved parts) so the mesh volume stays within 0.01 % of the BRep volume. Note each BRep volume (Fusion reports cm³).
+- Export each body separately, named after the body, into the design's `out/raw/`. Use fine refinement (surface deviation ≈ 0.01–0.02 mm; in SolidCraft use `file.export` with `quality: "fine"` and `lay_on_print_faces: true`) so the mesh volume stays within 0.01 % of the BRep volume. Note each BRep volume.
 - Never scale a mesh to make a variant; change parameters and re-export.
 
 ## Prepare

@@ -7,9 +7,9 @@
 			"name": "cad-and-3d-printing-skills",
 			"source": ".github",
 			"version": "0.2.0",
-			"description": "Spec-first CAD workflow, Fusion and build123d modelling, geometry verification and print-export validation for FDM 3D printing.",
+			"description": "Spec-first CAD workflow, SolidCraft and build123d modelling, geometry verification and print-export validation for FDM 3D printing.",
 			"license": "MIT",
-			"keywords": ["cad", "3d-printing", "fdm", "fusion", "build123d"]
+			"keywords": ["cad", "3d-printing", "fdm", "solidcraft", "build123d"]
 		}
 	]
 }

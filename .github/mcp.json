@@ -1,9 +1,10 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
 	"mcpServers": {
-		"autodesk-fusion": {
-			"type": "streamable-http",
-			"url": "http://127.0.0.1:27182/mcp"
+		"solidcraft-mcp": {
+			"type": "stdio",
+			"command": "/mnt/c/Program Files/SolidCraft/solidcraft-cli.exe",
+			"args": ["mcp"]
 		}
 	}
 }

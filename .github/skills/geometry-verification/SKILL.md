@@ -71,7 +71,7 @@ uv run scripts/check_assembly.py assembly.json        # same exit codes as check
 | Boolean or split operations | `bodies`, `watertight`, `volume_mm3` |
 | Fits, sliding lids, seals, latches | `check_assembly.py`, in several poses |
 | Removed an old feature | `empty_at` where it was; face count of the surface it left (one face, no seam) |
-| Fusion timeline changes | timeline health + the checks above (see `fusion-api-scripting`) |
+| SolidCraft timeline changes | `inspect.interference` + `inspect.overhang.report` + the checks above (see `solidcraft-3d-print`) |
 
 ## Previews
 

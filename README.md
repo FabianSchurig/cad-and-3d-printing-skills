@@ -15,8 +15,8 @@ The skills apply a software-engineering way of working to CAD:
 
 Two CAD back ends are supported:
 
-- **Autodesk Fusion**, through its built-in MCP server;
-- **build123d** code-CAD, which runs headless in a container or CI. You don't need Fusion to use this project or contribute to it.
+- **SolidCraft**, through its built-in MCP server (`solidcraft-mcp`);
+- **build123d** code-CAD, which runs headless in a container or CI. You don't need SolidCraft to use this project or contribute to it.
 
 ## How it works
 
@@ -28,7 +28,7 @@ Two CAD back ends are supported:
 flowchart TB
     A([Idea, change request,<br/>scan or failed print]) --> S[Spec<br/><i>cad-spec</i>]
     S -->|requirements and<br/>dimensions confirmed| C[Acceptance checks<br/>checks.json]
-    C -->|checks seen to fail| M[Model one feature group<br/><i>Fusion or build123d</i>]
+    C -->|checks seen to fail| M[Model one feature group<br/><i>SolidCraft or build123d</i>]
     M --> V{Checks green?<br/><i>geometry-verification</i>}
     V -->|no| M
     V -->|yes, more features| M
@@ -69,7 +69,7 @@ flowchart TB
     end
     subgraph build["2 · Model"]
         direction LR
-        FP[fusion-parametric-modeling] ~~~ FA[fusion-api-scripting] ~~~ BD[build123d-modeling] ~~~ MD[mesh-surface-detail]
+        SC3D[solidcraft-3d-print] ~~~ BD[build123d-modeling] ~~~ MD[mesh-surface-detail]
     end
     subgraph verify["3 · Verify and ship"]
         direction LR
@@ -87,7 +87,7 @@ flowchart TB
 ```mermaid
 flowchart LR
     subgraph win["Windows host"]
-        F["Autodesk Fusion<br/>MCP server :27182"]
+        F["SolidCraft<br/>MCP server (stdio)"]
         SL[Bambu Studio / OrcaSlicer]
     end
     subgraph wsl["WSL2 (mirrored networking)"]
@@ -97,10 +97,10 @@ flowchart LR
         end
         DF[("Design folders<br/>private, never committed")]
     end
-    AG -- "MCP over HTTP" --> F
+    AG -- "MCP over stdio" --> F
     AG --> UV
     UV <--> DF
-    F -- "exports via wslpath -w" --> DF
+    F -- "exports via Windows temp" --> DF
     DF -- "STL / 3MF" --> SL
 ```
 
@@ -112,8 +112,7 @@ flowchart LR
 | `cad-spec` | agent | Writes `spec.md`, with value, source and tolerance for each dimension, plus the `checks.json` acceptance checks |
 | `geometry-verification` | agent | Red/green loop with [`check_part.py`](.github/skills/geometry-verification/scripts/check_part.py), fits, slide paths and seals in several poses with [`check_assembly.py`](.github/skills/geometry-verification/scripts/check_assembly.py), and headless previews with [`render_preview.py`](.github/skills/geometry-verification/scripts/render_preview.py) |
 | `cad-review` | agent | Two independent reviews (printability and model hygiene vs. spec conformance); every finding needs evidence |
-| `fusion-parametric-modeling` | agent | Feature-order plan, user parameters, named timeline groups, variants generated from parameters |
-| `fusion-api-scripting` | agent | Fusion API scripts through MCP: cm vs. mm, WSL paths, staged builds under the timeout, guard rails, and [snippets](.github/skills/fusion-api-scripting/references/snippets.md) for design inventory, user selection, fully constrained sketches and export |
+| `solidcraft-3d-print` | agent | Stage-gated support-free CAD in SolidCraft via MCP: verified [command reference](.github/skills/solidcraft-3d-print/references/solidcraft-mcp.md), synchronous [`sc_mcp.py`](.github/skills/solidcraft-3d-print/scripts/sc_mcp.py) runner, [DfAM patterns](.github/skills/solidcraft-3d-print/references/dfam-patterns.md) (41–43° ramps, break-away bridge fins, cantilever snap-fits, blanking plugs), [GPU studio rendering](.github/skills/solidcraft-3d-print/references/gpu-render.md) and lay-flat 3MF/STEP export |
 | `build123d-modeling` | agent | Headless code-CAD: model-script contract, cheat sheet, export tolerances |
 | `fdm-design-rules` | agent | Printable geometry, orientation and part splitting, materials |
 | `scan-to-sketch` | agent | Calibrated outlines from scans with [`scan_to_outline.py`](.github/skills/scan-to-sketch/scripts/scan_to_outline.py): DXF, SVG, and a manifest with scale and uncertainty |
@@ -141,7 +140,7 @@ copilot plugin marketplace add FabianSchurig/cad-and-3d-printing-skills
 copilot plugin install cad-and-3d-printing-skills@cad-and-3d-printing
 ```
 
-This installs all skills and registers the Fusion MCP server. In VS Code you can also add `FabianSchurig/cad-and-3d-printing-skills` to the `chat.plugins.marketplaces` setting and install the plugin from **Chat: Open Customizations**.
+This installs all skills and registers the SolidCraft MCP server. In VS Code you can also add `FabianSchurig/cad-and-3d-printing-skills` to the `chat.plugins.marketplaces` setting and install the plugin from **Chat: Open Customizations**.
 
 **As your CAD workspace.** Clone the repository and open it in VS Code, optionally with **Reopen in Container**. Keep each design in its own top-level folder. The allow-list [`.gitignore`](.gitignore) tracks only the shareable setup, so your models, scans and print files are never committed.
 
@@ -150,8 +149,7 @@ This installs all skills and registers the Fusion MCP server. In VS Code you can
 ### Requirements
 
 - [uv](https://docs.astral.sh/uv/) to run the scripts (each script declares its own dependencies), or use the [devcontainer](.devcontainer/devcontainer.json).
-- For Fusion: enable its MCP server in Fusion's preferences (see Autodesk's guide, [Connecting to the Autodesk Fusion MCP Server](https://help.autodesk.com/view/fusion360/ENU/?guid=ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html)).
-- On WSL2, set `networkingMode=mirrored` in `%UserProfile%\.wslconfig` so that `127.0.0.1:27182` reaches Fusion on Windows.
+- For SolidCraft: install SolidCraft desktop (`solidcraft-cli.exe mcp` bridges to the running app); on WSL2, stage exports in a local Windows temp folder via `--allow-path` and copy from `/mnt/c/...`.
 
 ## Design principles
 
@@ -198,7 +196,6 @@ The projects and documents this setup builds on, and what it takes from each:
 | [Agent Plugins specification](https://github.com/agentplugins/agent-plugins-spec) | `plugin.json` and `mcp.json` packaging |
 | [VS Code: Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills) | Skill frontmatter and where skills are loaded from |
 | [Copilot plugin and marketplace reference](https://docs.github.com/en/copilot/reference/plugin-and-marketplace-reference) | Plugin and marketplace layout |
-| [Autodesk Fusion MCP server](https://help.autodesk.com/view/fusion360/ENU/?guid=ADSKMCP_FusionDesktopMcp_connecting_to_the_fusion_mcp_server_html) | The Fusion back end |
 
 ## License
 

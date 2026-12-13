@@ -31,7 +31,7 @@ Every design lives in its own folder and is self-contained:
   checks.json    acceptance checks for check_part.py, written before modelling
   assembly.json  fit, slide and seal checks for check_assembly.py (designs with mating parts)
   progress.md    phase checklist, frames, commands, decision log, print log, gotchas, handoff notes
-  model/         Fusion build script or build123d model.py (parameters at the top)
+  model/         SolidCraft build script or build123d model.py (parameters at the top)
   out/           exports, previews, reports (regenerated, never edited by hand)
 ```
 

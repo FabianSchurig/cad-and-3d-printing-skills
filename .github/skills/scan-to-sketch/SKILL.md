@@ -24,7 +24,7 @@ uv run scripts/scan_to_outline.py scan.png --calib x1,y1,x2,y2,<mm> [--calib ...
 
 ## Hand off to CAD
 
-- Fusion: insert the DXF as a sketch, or let a script (see `fusion-api-scripting`) create fitted lines, arcs and splines from the JSON.
+- SolidCraft: import the DXF or drive constrained lines, arcs and splines from the JSON via `solidcraft-mcp` (see `solidcraft-3d-print`).
 - build123d: read the JSON; build profiles from circles and simplified polylines.
 - Replace raw polylines with constrained lines, arcs and a few fair splines. Caliper dimensions override scan values; record each value as measured / derived / assumed in `spec.md`.
 

@@ -7,6 +7,22 @@ breaking script CLI change is a major bump; new skills or script options are min
 
 ## [Unreleased]
 
+### Added
+
+- `solidcraft-3d-print`: stage-gated support-free parametric CAD workflow for SolidCraft via MCP,
+  including synchronous [`sc_mcp.py`](.github/skills/solidcraft-3d-print/scripts/sc_mcp.py) runner,
+  verified command & plane-sign reference, DfAM pattern library (41–43° ramps, break-away bridge
+  fins, cantilever snap-fits, surface-matched blanking plugs), and conditional GPU studio render
+  reference.
+
+### Changed
+
+- Replaced Autodesk Fusion back-end configuration (`autodesk-fusion`) and skills
+  (`fusion-parametric-modeling`, `fusion-api-scripting`) with SolidCraft (`solidcraft-mcp`,
+  `solidcraft-3d-print`) across MCP configs, plugin metadata, docs, and sibling skills.
+- `validate_repo.py`: also validates `command`/`args` parity for stdio MCP servers and blocks
+  tracking `.sc` CAD files.
+
 ## [0.2.0]
 
 Lessons from a multi-session Fusion redesign (sliding lid, labyrinth seals, slicer project update).

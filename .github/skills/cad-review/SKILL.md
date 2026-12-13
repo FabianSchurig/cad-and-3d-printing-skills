@@ -9,12 +9,12 @@ Run two independent reviews, each in a **fresh subagent** that receives only fil
 
 ## Axis 1 – Printability and hygiene
 
-Inputs: `fdm-design-rules`, `fusion-parametric-modeling` or `build123d-modeling`, the model and the exported mesh.
+Inputs: `fdm-design-rules`, `solidcraft-3d-print` or `build123d-modeling`, the model and the exported mesh.
 
 - Walls, holes, pins, text, overhangs, bridges against the process recorded in the spec.
 - Print orientation, bed contact, elephant's-foot chamfers, support needs.
 - Parameters drive key dimensions; names and timeline groups (or model-script structure) are clean; no magic numbers that belong in the spec.
-- **No leftovers from earlier versions.** The body, component and sketch list matches the spec's part list; obsolete bodies, sketches, features, joints and parameters are deleted, not hidden. Fusion: list them with a read-only script (see `fusion-api-scripting`).
+- **No leftovers from earlier versions.** The body, component and sketch list matches the spec's part list; obsolete bodies, sketches, features, joints and parameters are deleted, not hidden. SolidCraft: inspect them with `inspect_design` (see `solidcraft-3d-print`).
 - **Sketches fully constrained.** Every sketch reports `isFullyConstrained`. A blue (under-constrained) sketch is a should-fix finding.
 - **Clean surfaces.** An intended continuous wall or floor is a single face, with no seam, sliver or leftover cut. Evidence: the face count on that plane, or the faces hit by a probe line.
 - **Fits, seals and moving parts** are checked with `check_assembly.py` in several poses (at rest, partly open, at the end stop, lifted by the play).

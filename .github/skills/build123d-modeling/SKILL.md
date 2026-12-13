@@ -1,11 +1,11 @@
 ---
 name: build123d-modeling
-description: Model printable parts as headless, parametric Python code-CAD with build123d (OpenCASCADE) and export STEP/STL/3MF - no GUI CAD needed, runs in a container or CI. Use when the user has no Fusion document, wants a scriptable or reproducible part, or wants variants generated from parameters.
+description: Model printable parts as headless, parametric Python code-CAD with build123d (OpenCASCADE) and export STEP/STL/3MF - no GUI CAD needed, runs in a container or CI. Use when no SolidCraft session is running, when the user wants a scriptable or reproducible part, or wants variants generated from parameters.
 ---
 
 # build123d code-CAD
 
-Use code-CAD when the part is parametric and needs no Fusion-specific feature, or no Fusion document exists. Prefer build123d (typed, explicit); CadQuery is acceptable if a project already uses it. pythonocc is too low-level for agent-written code.
+Use code-CAD when the part is parametric and runs headless without GUI CAD, or no SolidCraft document exists. Prefer build123d (typed, explicit); CadQuery is acceptable if a project already uses it. pythonocc is too low-level for agent-written code.
 
 ## Model script contract
 

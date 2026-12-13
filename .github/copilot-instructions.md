@@ -10,11 +10,11 @@ This repository is a reusable agent setup for designing parts for FDM 3D printin
 ## Working on designs
 
 - Start CAD tasks with `/cad-workflow`; it routes to a playbook and the right skills. Spec and acceptance checks come before modelling; a part is done when checks on the exported geometry pass.
-- Two CAD back ends: **Autodesk Fusion** through its MCP server (`autodesk-fusion`, `http://127.0.0.1:27182/mcp`; Fusion runs on Windows, so paths it opens come from `wslpath -w`) and **build123d** code-CAD that runs headless. Fusion API scripts (`adsk.*`) run only inside Fusion; everything else runs with `uv run`. Never mix the two in one file.
+- Two CAD back ends: **SolidCraft** through its MCP server (`solidcraft-mcp`, `solidcraft-cli.exe mcp`; on WSL, stage exports in a local Windows temp folder via `--allow-path`, then copy into the design folder) and **build123d** code-CAD that runs headless. All skill scripts run with `uv run`.
 - Each design folder is self-contained (`spec.md`, `checks.json`, `assembly.json`, `progress.md`, `model/`, `out/`) and keeps the language it already uses. Reply to the user in the language they write in.
 - Read the design's `progress.md` first and keep its Commands, Frames and Gotchas sections current; that is how the next session avoids rediscovering them.
 - When the user points out a defect, add the check that would have caught it before fixing the model. A redesign is finished only when the old version is gone: no orphan bodies, sketches or parameters, every sketch fully constrained, no seams on faces it touched.
-- Save the Fusion document only when the user asks. After that, save after each verified change, with a message saying what changed.
+- Save the SolidCraft `.sc` document after each verified stage once the user asks for files or exports.
 - Never send a job to a printer unless asked. Keep "slice checked" apart from "physically tested".
 - Design-folder scripts are untracked and not part of the repository gate. Keep them ruff-clean where you touch them, but do not block on old findings in them.
 

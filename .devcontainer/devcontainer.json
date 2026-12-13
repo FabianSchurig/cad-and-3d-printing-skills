@@ -2,7 +2,7 @@
 	"name": "cad-and-3d-printing",
 	"build": { "dockerfile": "Dockerfile" },
 	// Host networking lets the container reach a CAD MCP server on the host's 127.0.0.1
-	// (e.g. Autodesk Fusion on Windows through WSL2 mirrored networking).
+	// (e.g. SolidCraft desktop app on Windows through WSL2 mirrored networking).
 	"runArgs": ["--network=host"],
 	"remoteUser": "vscode",
 	// The CLI remaps the vscode UID to the host UID after the build, so take ownership here.

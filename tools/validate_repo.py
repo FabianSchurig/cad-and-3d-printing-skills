@@ -63,7 +63,9 @@ MAX_BODY_LINES = 500
 MAX_MODEL_DESCRIPTIONS = 6000
 # import name -> distribution name, where they differ
 IMPORT_TO_DIST = {"cv2": "opencv-python-headless", "PIL": "pillow", "potrace": "potracer", "yaml": "pyyaml"}
-FORBIDDEN_TRACKED = re.compile(r"\.(stl|3mf|step|stp|f3d|f3z|obj|gcode|bgcode|zip|pdf|npy|jpe?g|webp)$", re.I)
+FORBIDDEN_TRACKED = re.compile(
+    r"\.(stl|3mf|step|stp|sc|f3d|f3z|obj|gcode|bgcode|zip|pdf|npy|jpe?g|webp)$", re.I
+)
 PERSONAL_PATH = re.compile(r"(/home/(?!<user>)[a-z_][\w-]*/|[A-Z]:\\\\?Users\\\\?(?!<)\w|/Users/(?!<)\w)")
 LINK_RE = re.compile(r"\]\((?!https?://|#|mailto:)([^)\s]+)\)")
 
@@ -262,7 +264,11 @@ def check_mcp(root: Path) -> list[str]:
         return [*errors, "mcp configs must contain server mappings"]
     for name in sorted(set(workspace) | set(plugin)):
         w, p = workspace.get(name, {}), plugin.get(name, {})
-        if w.get("url") != p.get("url"):
+        if (
+            w.get("url") != p.get("url")
+            or w.get("command") != p.get("command")
+            or w.get("args") != p.get("args")
+        ):
             errors.append(f"MCP server {name!r}: .vscode/mcp.json and .github/mcp.json disagree ({w} vs {p})")
     return errors
 
