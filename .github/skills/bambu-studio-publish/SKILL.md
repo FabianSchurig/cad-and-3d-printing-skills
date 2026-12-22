@@ -7,12 +7,18 @@ description: Validate exported meshes, swap updated parts into Bambu Studio 3MF 
 
 Final verification, Bambu Studio `.3mf` project packaging, and MakerWorld release checklist for **Bambu Lab P2S (`256 × 256 × 256 mm`)**.
 
-## Step 1 — Independent Mesh Gate
+## Step 1 — Arrange Multi-Body Plates & Run Mesh Gate
 
-Run [`scripts/check_mesh.py`](scripts/check_mesh.py) on exported `.stl` / `.3mf` files (default P2S volume `256,256,256`):
+When SolidCraft exports multi-body plates with `lay_on_print_faces: true`, stacked parts drop onto `Z = 0` at their assembly XY coordinates and can overlap. Pack each multi-body `.3mf` plate non-overlapping at `(0, 0)` on `Z = 0` first via [`scripts/arrange_3mf_plate.py`](scripts/arrange_3mf_plate.py):
 
 ```bash
-uv run scripts/check_mesh.py exports/*.3mf --build-volume 256,256,256 --report exports/print_report.txt
+uv run scripts/arrange_3mf_plate.py exports/plate1_cream.3mf --gap 8 --build-volume 256,256,256
+```
+
+Then run [`scripts/check_mesh.py`](scripts/check_mesh.py) on exported `.stl` / `.3mf` files (default P2S volume `256,256,256`; pass `--allow-multi-body` for arranged multi-part color plates):
+
+```bash
+uv run scripts/check_mesh.py exports/plate*.3mf --allow-multi-body --build-volume 256,256,256 --report exports/print_report.txt
 uv run scripts/check_mesh.py exports/part.stl --brep-volume-cm3 12.5 --json
 ```
 

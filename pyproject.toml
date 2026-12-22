@@ -13,6 +13,7 @@ dependencies = []
 # Union of all skill-script dependencies (tools/validate_repo.py keeps this in sync).
 cad = [
     "ezdxf>=1.1",
+    "lxml>=5.0",
     "manifold3d>=3.0",
     "networkx>=3.0",
     "numpy>=1.26",

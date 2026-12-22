@@ -48,3 +48,17 @@ def test_brep_volume_tolerance_on_small_part(tmp_path):
     report = cm.check(stl, brep_volume_cm3=0.5)
     assert report.ok, cm.render(report)
     assert not cm.check(stl, brep_volume_cm3=0.5002).ok  # 0.04 % off
+
+
+def test_allow_multi_body_and_3mf_support(parts, tmp_path):
+    assert cm.main([str(parts["two"]), "--allow-multi-body"]) == 0
+    plate_3mf = tmp_path / "plate.3mf"
+    scene = trimesh.Scene(
+        [
+            trimesh.creation.box(bounds=[[-30, -10, 0], [-10, 10, 10]]),
+            trimesh.creation.box(bounds=[[10, -10, 0], [30, 10, 10]]),
+        ]
+    )
+    scene.export(plate_3mf)
+    assert cm.main([str(plate_3mf), "--allow-multi-body", "--build-volume", "256,256,256"]) == 0
+    assert cm.main([str(plate_3mf)]) == 1
