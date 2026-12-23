@@ -9,10 +9,11 @@ Unified FFF/FDM mechanical design rules for `0.4 mm` nozzles (`≈ 0.45 mm` extr
 | Minimum printable wall / rim | `≥ 0.90 mm` (`≥ 2` perimeters) | Use `1.2–2.0 mm` for structural walls |
 | Minimum pin / post Ø | `≥ 1.8 mm` (`4` perimeters) | Prefer bought metal pins for high-load shafts |
 | Minimum vertical hole Ø | `≥ 2.0 mm` | Undersize and ream/drill for press bearings |
-| Clearance — tight / press retention | `0.00` to `0.10 mm` per side | Or `0.25–0.30 mm` barb deflection with flex slots |
-| Clearance — sliding dovetail / hook | `0.20–0.25 mm` per mating face | Verify with `inspect.clearance` |
-| Clearance — drop-in tray / flush plug | `0.25 mm` per side | Clean hairline seam, smooth drop-in |
-| Fastener holes (tap / self-tap / heat-set) | `90%` / `96%` / `98%` of major Ø | Modelled threads `≥ M5`, vertical axis only |
+| Clearance — press / tight lock (no glue) | `0.05–0.075 mm` per side | Calibrated Bambu P2S: `0.05 mm` PETG HF (ductile), `0.075 mm` PLA (rigid) |
+| Clearance — snug / snap-fit socket | `0.10–0.12 mm` per side | Zero-rattle hand-removable snap fits (`0.10 mm` PLA, `0.12 mm` PETG HF) |
+| Clearance — sliding dovetail / rail | `0.15–0.20 mm` per side | `0.15 mm` PLA, `0.18–0.20 mm` PETG HF (higher friction); verify with `inspect.clearance` |
+| Clearance — drop-in tray / free-moving | `0.15–0.25 mm` per side | `0.15 mm` hairline drop-in; `0.25 mm` for print-in-place hinges/free-spinning |
+| Fastener holes (tap / self-tap / heat-set) | `90%` / `96%` / `98%` of major Ø | Modelled threads `≥ M5`, vertical axis only; use Bambu Studio *XY Hole / Auto-Circle Compensation* for tight bores |
 | Hex nut trap | Across-flats `+ 0.40 mm` | Bridges cleanly on bed side; 1–2 layer sacrificial skin over open bore |
 | Raised emboss / text | `≥ 0.90 mm` wide, `≤ 0.90 mm` proud | Confirm every glyph contour survives CAD extrude |
 | Engraved recess | `≥ 0.50 mm` wide | |
@@ -20,7 +21,7 @@ Unified FFF/FDM mechanical design rules for `0.4 mm` nozzles (`≈ 0.45 mm` extr
 | Large-part base corners | `R ≥ 4.0 mm` | Reduces PETG/PLA corner warping |
 | Downward-facing edges | Chamfer (`≤ 43°`), not fillet | Bottom fillets start near `90°` and droop |
 
-*(Baseline FFF rules adapted from Hydra Research, [Design Rules for FFF 3D Printing](https://www.hydraresearch3d.com/design-rules).)*
+*(Clearances tuned for calibrated Bambu Lab CoreXY printers — P2S / P1S / X1C, `0.4 mm` nozzle, `0.20 mm` layers: PLA shrinks `~0.3–0.4%`, PETG HF `~0.4–0.6%`. Generic FFF baseline adapted from Hydra Research, [Design Rules for FFF 3D Printing](https://www.hydraresearch3d.com/design-rules).)*
 
 ## Support-Free Overhang & Bridge Geometry
 
@@ -47,7 +48,8 @@ Unified FFF/FDM mechanical design rules for `0.4 mm` nozzles (`≈ 0.45 mm` extr
 
 ## Modular Wall Mounts, Pegboards & Fastener Counterbores
 
-- **Gravity-locking concealed dovetail mount:** Taper the vertical dovetail **narrow at the TOP, wide at the BOTTOM** (`42°` flanks, `0.22 mm` sliding clearance, `41°` top roof) so the heavy holder drops over the narrow top and wedges tighter under gravity. Keep the rear of the adapter plate and the main body coplanar (`Y = 0.0 mm`) for flush wall contact with zero rocking, and add a bottom cantilever `AntiLiftLatch` in PETG HF.
+- **Gravity-locking concealed dovetail mount:** Taper the vertical dovetail **narrow at the TOP, wide at the BOTTOM** (`42°` flanks, `0.18 mm` sliding clearance for PETG HF, `41°` top roof) so the heavy holder drops over the narrow top and wedges tighter under gravity. Keep the rear of the adapter plate and the main body coplanar (`Y = 0.0 mm`) for flush wall contact with zero rocking, and add a bottom cantilever `AntiLiftLatch` in PETG HF.
+- **Built-in pen-marking access for concealed wall mounts:** When a removable front accent panel (e.g., fluted backplate) covers the main frame's rear spine, cut self-supporting (`42°` pointed-roof) windows straight through the hidden spine aligned to the concealed wall-mount screw centers. Users can hold the assembled frame + mount on the wall, mark every screw hole directly with a pen, and hide the cutouts behind the accent panel — eliminating throwaway drill templates and saving filament.
 - **Flat-bottom counterbores over `90°` countersinks in thin plates:** In mounting plates `≤ 7 mm` thick, a `90°` conical countersink thins the remaining wall (`~2.7 mm`) and induces hoop splitting when tightened. Prefer a flat-bottom counterbore (e.g., `Ø 10.6 × 2.4 mm` leaving `≥ 3.8 mm` solid wall, zero overhangs) and specify max compatible screw head height (`≤ 2.2 mm` pan/wafer/truss head).
 - **IKEA SKÅDIS hook kinematics (`5.0 × 15.0 mm` pill slot, `R = 2.5 mm`, `5.0 mm` board, `40 × 40 mm` pitch, `20 mm` stagger):** Because the slot ends are semicircles, the effective straight insertion height at `4.6 mm` hook width is **`11.96 mm`** (NOT `15.0 mm`!). Keep total hook height **`≤ 10.6 mm`** (`4.2 mm` neck + `6.4 mm` drop). Add an anti-lift `LockPeg` (`≥ 0.75 mm` top margin + `45°` nose bevels for painted `4.8 mm` slots) trapped behind the main body.
 - **Euro / Einhell pegboard hook kinematics (`9.8 × 9.8 mm` square hole, `38.0 × 38.0 mm` pitch, `~1.5 mm` steel):** Keep hook width `9.0 mm` and total height `≤ 8.4 mm` (`+0.8 mm` X / `+1.4 mm` Z insertion clearance). Add a flat-printed U-bar anti-lift peg engaging the open upper half of the top holes, trapped behind the main body.
